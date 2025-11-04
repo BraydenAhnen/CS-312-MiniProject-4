@@ -1,0 +1,21 @@
+<%- include('partials/top', { title: 'Blog Feed' }) %>
+
+
+<main class="container">
+  <h1>New Post</h1>
+  <% if (typeof error !== 'undefined' && error) { %>
+    <p class="error"><%= error %></p>
+  <% } %>
+
+  <form method="POST" action="/posts" class="form">
+    <label>Title
+      <input name="title" required value="<%= (values && values.title) ? values.title : '' %>"/>
+    </label>
+    <label>Body
+      <textarea name="body" rows="8" required><%= (values && values.body) ? values.body : '' %></textarea>
+    </label>
+    <button class="btn" type="submit">Publish</button>
+  </form>
+</main>
+
+<%- include('partials/bottom') %>

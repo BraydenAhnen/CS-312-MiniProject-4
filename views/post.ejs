@@ -1,0 +1,25 @@
+<%- include('partials/top', { title: 'Blog Feed' }) %>
+
+
+<main class="container">
+  <article class="post-card">
+    <h1><%= post.title %></h1>
+    <p class="meta">
+      by <strong><%= post.creator_name %></strong>
+      on <%= new Date(post.date_created).toLocaleString() %>
+    </p>
+    <div class="body">
+      <pre><%= post.body %></pre>
+    </div>
+    <% if (currentUser && currentUser.user_id === post.creator_user_id) { %>
+      <div class="actions" style="margin-top: .75rem;">
+        <a class="btn" href="/posts/<%= post.blog_id %>/edit">Edit</a>
+        <form action="/posts/<%= post.blog_id %>?_method=DELETE" method="POST" style="display:inline;">
+          <button class="btn-outline" type="submit">Delete</button>
+        </form>
+      </div>
+    <% } %>
+  </article>
+</main>
+
+<%- include('partials/bottom') %>

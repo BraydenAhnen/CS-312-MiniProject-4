@@ -1,0 +1,17 @@
+<header class="site-header">
+  <div class="container flex">
+    <a href="/posts" class="brand">Mini Blog</a>
+    <nav>
+      <% if (currentUser) { %>
+        <span>Hi, <strong><%= currentUser.name %></strong></span>
+        <a href="/posts/new" class="btn">New Post</a>
+        <form action="/signout" method="POST" style="display:inline;">
+          <button type="submit" class="btn-outline">Sign out</button>
+        </form>
+      <% } else { %>
+        <a href="/signin" class="btn">Sign in</a>
+        <a href="/signup" class="btn-outline">Sign up</a>
+      <% } %>
+    </nav>
+  </div>
+</header>

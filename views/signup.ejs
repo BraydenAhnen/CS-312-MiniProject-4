@@ -1,0 +1,24 @@
+<%- include('partials/top', { title: 'Blog Feed' }) %>
+
+
+<main class="container">
+  <h1>Sign Up</h1>
+  <% if (typeof error !== 'undefined' && error) { %>
+    <p class="error"><%= error %></p>
+  <% } %>
+
+  <form method="POST" action="/signup" class="form">
+    <label>User ID
+      <input name="user_id" required value="<%= (values && values.user_id) ? values.user_id : '' %>"/>
+    </label>
+    <label>Name
+      <input name="name" required value="<%= (values && values.name) ? values.name : '' %>"/>
+    </label>
+    <label>Password
+      <input type="password" name="password" required/>
+    </label>
+    <button class="btn" type="submit">Create Account</button>
+  </form>
+</main>
+
+<%- include('partials/bottom') %>
